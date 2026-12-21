@@ -1,0 +1,19 @@
+{
+  "title": "Timer4Scrum",
+  "slug": "Timer4Scrum",
+  "prefix": "TS",
+  "description": "Timeboxes für Daily, Planning, Review und Retrospektive. Gemeinsam schätzen mit verdeckten, selbst gestalteten Karten.",
+  "headline": "Zeit und Planning Poker",
+  "extra": "blob: data:",
+  "color": "#3340ac",
+  "modules": [
+    "wire",
+    "common",
+    "workshop",
+    "timer",
+    "decks",
+    "poker",
+    "session",
+    "app"
+  ]
+}

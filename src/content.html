@@ -1,0 +1,80 @@
+<header class="line work-title">
+  <div class="stack"><h1 id="workTitle" tabindex="-1">Mein Workshop</h1><p class="note" id="netIndicator" role="status">Lokal auf diesem Gerät</p></div>
+  <div class="row"><button id="openWork" class="soft">Sitzungen</button><button id="roomBtn" class="primary">Team einladen</button><button id="joinBtn">Beitreten</button></div>
+</header>
+<div id="sessionAlert" class="notice bad line" hidden><span id="sessionAlertText"></span><button id="redoLink">Neu verbinden</button></div>
+<section id="waiting" class="notice" hidden aria-label="Anfragen"></section>
+<div class="line top-controls">
+  <nav class="tabs" id="sections" aria-label="Workshop"><button data-pane="clock" aria-current="page">Timer</button><button data-pane="poker">Planning Poker</button><button data-pane="results">Ergebnisse</button></nav>
+  <div class="row"><button id="who" class="quiet"></button><button id="alarm" class="icon-btn filled"></button><button id="focusBtn" class="icon-btn filled" title="Fokusansicht" aria-label="Fokusansicht"></button></div>
+</div>
+<section id="timerView" class="timer-layout">
+  <div class="clock-card" id="clockStage">
+    <div class="line stage-top"><span id="stageLabel">Zeitfenster</span><div class="row"><button class="quiet" id="stageSound" aria-label="Ton"></button><button id="stageFull" class="icon-btn" title="Vollbild" aria-label="Vollbild"></button><button id="exitFocus" class="quiet">Zurück</button></div></div>
+    <div id="clockCenter">
+      <svg viewBox="0 0 600 450" aria-hidden="true" id="dial">
+        <defs><linearGradient id="warm" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffd59f"/><stop offset="1" stop-color="#ff9957"/></linearGradient></defs>
+        <path class="clockRing" d="M140.66 373.66A226 226 0 1 1 459.34 373.66" pathLength="100"/>
+        <path class="clockRing" id="progressArc" d="M140.66 373.66A226 226 0 1 1 459.34 373.66" pathLength="100"/>
+        <g id="ticks"></g>
+      </svg>
+      <div class="clockText">
+        <h2 id="eventTitle">Daily</h2>
+        <div id="clockReadout" title="Zeit einstellen" role="timer" aria-live="off"><span id="clockDigits">15:00</span><span id="clockSeconds"></span></div>
+        <div id="clockStatus">Bereit</div>
+      </div>
+    </div>
+    <div class="clock-actions">
+      <button id="restart" class="round" title="Zurücksetzen" aria-label="Zeit zurücksetzen"></button>
+      <button id="switchClock">Starten</button>
+      <button id="addMinute" class="round" title="Eine Minute hinzufügen" aria-label="+1′ · Eine Minute hinzufügen">+1′</button>
+    </div>
+    <p id="gesture">Nach oben oder unten wischen, um die Minuten zu ändern.</p>
+    <div id="endNotice" role="status" class="sr"></div>
+  </div>
+  <div class="stack loose">
+    <article class="panel stack">
+      <div class="line"><h2>Scrum-Termine</h2><button class="text-btn" id="weeks"></button></div>
+      <div id="presets" class="two"></div>
+      <button id="customTime">Eigene Zeit einstellen</button>
+      <p class="note" id="explainPreset"></p>
+    </article>
+    <section class="panel stack tight">
+      <div class="line"><h2>Agenda</h2><button id="addBox" class="text-btn">+ Abschnitt</button></div>
+      <div id="agendaList"></div>
+      <label class="check" id="autoWrap"><input id="autoRun" type="checkbox"> Nächsten Abschnitt automatisch starten</label>
+    </section>
+  </div>
+</section>
+<section class="stack" id="pokerView" hidden>
+  <div class="line poker-top">
+    <div class="row"><button id="chooseStory">Aufgaben</button><button id="writeStory" class="soft">+ Story</button><button id="cards">Kartenspiel</button></div>
+    <div class="row"><button id="pokerTime"></button><button class="primary" id="pokerStart">3 Minuten</button></div>
+  </div>
+  <div class="poker-table" id="tableStage">
+    <div class="line"><span class="overline" id="roundTitle"></span><span id="roundState" class="pill"></span></div>
+    <h2 id="storyTitle"></h2>
+    <p id="storyText"></p>
+    <div id="seats" role="list" aria-label="Positionen am Tisch"></div>
+    <div class="stack" id="summary"></div>
+    <div class="row center" id="pokerActions"></div>
+  </div>
+  <div class="panel stack" id="deckPanel">
+    <div class="line"><h2 id="yourDeck">Deine Karten</h2><button id="changeRole" class="text-btn"></button></div>
+    <div id="ownDeck" class="row"></div>
+    <p role="status" id="voted" class="note"></p>
+  </div>
+  <section class="panel stack tight">
+    <div class="line"><h2>Fragen &amp; Hinweise</h2><span class="note">Für alle im Raum</span></div>
+    <div id="thread" role="log"></div>
+    <form class="row" id="ask"><label class="fill"><span class="sr">Offene Frage oder Risiko</span><input id="question" type="text" required maxlength="480" placeholder="Welche Annahme sollen wir klären?"></label><button>Senden</button></form>
+  </section>
+</section>
+<section class="stack" id="resultView" hidden>
+  <div class="panel stack">
+    <div class="line"><h2>Rundenprotokoll</h2><div class="row"><button id="saveCSV">CSV</button><button id="saveResult">JSON</button><button id="paper">Drucken</button></div></div>
+    <div id="resultTop" class="grid"></div>
+    <div id="results"></div>
+  </div>
+</section>
+<div id="saveIssue" class="notice bad" hidden role="alert"></div>
